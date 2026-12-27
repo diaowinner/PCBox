@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-26 04:50+0000\n"
+"PO-Revision-Date: 2026-12-27 09:02+0000\n"
 "Last-Translator: Mika Zhang <3404433734@qq.com>\n"
 "Language-Team: German <https://weblate.86box.net/projects/86box/86box/de/>\n"
 "Language: de-DE\n"
@@ -936,13 +936,11 @@ msgstr "Hebt die Geschwindigkeitsbegrenzung des IDE-Übertragungsmodus auf. Die 
 msgid "DSP Version"
 msgstr "DSP-Version"
 
-#, fuzzy
 msgid "&Add new…"
-msgstr "&Neu…"
+msgstr "&Neu hinzufügen…"
 
-#, fuzzy
 msgid "Add &existing…"
-msgstr "&Vorhanden…"
+msgstr "&Vorhandenes hinzufügen…"
 
 msgid "&Add…"
 msgstr "&Hinzufügen…"
@@ -972,10 +970,10 @@ msgid "Onboard S3 86C928 (1 MB, An/U8W)"
 msgstr "Integrierter S3 86C928 (1 MB, An/U8W)"
 
 msgid "WSN-V MPEG board (MELCO MBO-D, S3 Scenic/MX2)"
-msgstr "WSN-V MPEG board (MELCO MBO-D, S3 Scenic/MX2)"
+msgstr "WSN-V MPEG-Karte (MELCO MBO-D, S3 Scenic/MX2)"
 
 msgid "WSN-V FM sound board (MELCO SRO-F, YMF288)"
-msgstr "WSN-V FM sound board (MELCO SRO-F, YMF288)"
+msgstr "WSN-V FM-Soundkarte (MELCO SRO-F, YMF288)"
 
 msgid "Onboard controller"
 msgstr "Integrierter Controller"
@@ -1867,8 +1865,8 @@ msgstr "1 MB (2HD)"
 msgid "640 KB (2DD)"
 msgstr "640 KB (2DD)"
 
-msgid "Skip BIOS timer checks (CPU upgrades)"
-msgstr "BIOS-Timerprüfungen überspringen (CPU-Upgrades)"
+msgid "CPU mode"
+msgstr "CPU-Modus"
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "NEC PC-9801-27 SASI-Schnittstelle"
@@ -2283,7 +2281,9 @@ msgid "&Delete"
 msgstr "&Löschen"
 
 msgid "Do you really want to delete the virtual machine \"%1\" and all its files?"
-msgstr "Bist du sicher das du die virtuelle Maschine inklusive all ihrer Dateien löschen möchtest?"
+msgstr ""
+"Bist du sicher, dass du die virtuelle Maschine \"%1\" inklusive all ihrer "
+"Dateien löschen möchtest?"
 
 msgid "This action cannot be undone!"
 msgstr "Diese Aktion kann nicht rückgängig gemacht werden!"
@@ -2415,11 +2415,11 @@ msgstr "Das Blockgerät ist zu groß, um als Festplatte verwendet zu werden."
 msgid "Block device detected"
 msgstr "Blockgerät erkannt"
 
-msgid "Detected block device: %1\nSize: %2 MB\nGeometry: %3 cylinders, %4 heads, %5 sectors"
+msgid "Detected block device: %1\nSize: %2 MB\nGeometry (CHS): %3, %4, %5"
 msgstr ""
 "Erkanntes Blockgerät: %1\n"
 "Größe: %2 MB\n"
-"Geometrie: %3 Zylinder, %4 Köpfe, %5 Sektoren"
+"Geometrie (CHS): %3, %4, %5"
 
 msgid "Failed to write the disk image."
 msgstr "Das Schreiben des Festplattenabbild ist fehlgeschlagen."
@@ -4314,7 +4314,7 @@ msgid "Export EDID"
 msgstr "EDID exportieren"
 
 msgid "EDID file \"%s\" is invalid."
-msgstr "Die EDID-Datei \"%\" ist ungültig."
+msgstr "Die EDID-Datei \"%s\" ist ungültig."
 
 msgid "EDID file \"%s\" is too large."
 msgstr "Die EDID-Datei \"%s\" ist zu groß."
@@ -4791,8 +4791,8 @@ msgstr "Datensatzausgabe…"
 msgid "Commands"
 msgstr "Befehle"
 
-msgid "Show or hide debugger commands (Ctrl+D)"
-msgstr "Debugger-Befehle ein- oder ausblenden (Strg+D)"
+msgid "Show or hide debugger commands (%1)"
+msgstr "Debugger-Befehle ein- oder ausblenden (%1)"
 
 msgid "Hex bytes"
 msgstr "Hexadezimal-Bytes"
@@ -4815,14 +4815,14 @@ msgstr "Worauf Sie achten sollten: Rohe Hexadezimal-Bytes, Text oder ein im Litt
 msgid "Memory search"
 msgstr "Speichersuche"
 
-msgid "Ctrl+F focuses this box; Enter or F3 finds the next match, Shift+F3 the previous."
-msgstr "Mit Strg+F wird dieses Feld markiert; mit Enter oder F3 wird die nächste Übereinstimmung gesucht, mit Umschalt+F3 die vorherige."
+msgid "%1 focuses this box; Enter or F3 finds the next match, %2 the previous."
+msgstr "Mit %1 wird dieses Feld markiert; mit Enter oder F3 wird die nächste Übereinstimmung gesucht, mit %2 die vorherige."
 
 msgid "Find previous"
 msgstr "Vorherige anzeigen"
 
-msgid "Search upwards from the selection (Shift+F3)"
-msgstr "Von der Auswahl aus nach oben suchen (Umschalt+F3)"
+msgid "Search upwards from the selection (%1)"
+msgstr "Von der Auswahl aus nach oben suchen (%1)"
 
 msgid "Find next"
 msgstr "Weiter suchen"
@@ -5014,8 +5014,8 @@ msgstr "geleert"
 
 msgid "%n breakpoint(s), linear addresses:"
 msgid_plural "%n breakpoints, linear addresses:"
-msgstr[0] "%1 Haltepunkt, lineare Adressen:"
-msgstr[1] "%1 Haltepunkte, lineare Adressen:"
+msgstr[0] "%n Haltepunkt, lineare Adressen:"
+msgstr[1] "%n Haltepunkte, lineare Adressen:"
 
 msgid "Pause the processor before accessing I/O ports."
 msgstr "Halten Sie den Prozessor an, bevor auf I/O-Anschlüsse zugreifen wird."
@@ -5570,7 +5570,7 @@ msgid "Master"
 msgstr "Master"
 
 msgid "&Continue"
-msgstr "&Fortsetzen"
+msgstr "&Fortfahren"
 
 msgid "Slang shaders"
 msgstr "Slang-Shader"
@@ -6107,7 +6107,7 @@ msgid "Improved-contrast LCD"
 msgstr "LCD mit verbessertem Kontrast"
 
 msgid "IBM 5144 monochrome CRT"
-msgstr "IBM 5144 monochrome CRT"
+msgstr "IBM 5144 monochrom-CRT"
 
 msgid "IBM 5145 color CRT"
 msgstr "IBM 5145 Farb-CRT"

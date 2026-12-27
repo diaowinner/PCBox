@@ -939,13 +939,11 @@ msgstr ""
 msgid "DSP Version"
 msgstr "Versão de DSP"
 
-#, fuzzy
 msgid "&Add new…"
-msgstr "&Novo…"
+msgstr "&Adicionar novo…"
 
-#, fuzzy
 msgid "Add &existing…"
-msgstr "&Existente…"
+msgstr "Adicionar &existente…"
 
 msgid "&Add…"
 msgstr "&Adicionar…"
@@ -1870,8 +1868,8 @@ msgstr "1 MB (2HD)"
 msgid "640 KB (2DD)"
 msgstr "640 KB (2DD)"
 
-msgid "Skip BIOS timer checks (CPU upgrades)"
-msgstr "Ignorar verificações de temporizador da BIOS (atualizações de CPU)"
+msgid "CPU mode"
+msgstr ""
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "Interfaz SASI NEC PC-9801-27"
@@ -2422,11 +2420,11 @@ msgstr ""
 msgid "Block device detected"
 msgstr "Dispositivo de bloco detectado"
 
-msgid "Detected block device: %1\nSize: %2 MB\nGeometry: %3 cylinders, %4 heads, %5 sectors"
+msgid "Detected block device: %1\nSize: %2 MB\nGeometry (CHS): %3, %4, %5"
 msgstr ""
 "Dispositivo de bloco detectado: %1\n"
 "Tamanho: %2 MB\n"
-"Geometria: %3 cilindros, %4 cabeças, %5 setores"
+"Geometria (CCS): %3, %4, %5"
 
 msgid "Failed to write the disk image."
 msgstr "Não foi possível gravar a imagem de disco."
@@ -3934,9 +3932,8 @@ msgstr "E&jetar %1"
 msgid "&Unmute"
 msgstr "&Reativar som"
 
-#, fuzzy
 msgid "Exact 80-bit FPU arithmetic (SoftFloat)"
-msgstr "FPU Softfloat"
+msgstr "Aritmética exata da FPU de 80 bits (SoftFloat)"
 
 msgid "[Generic] RAM Disk (max. speed)"
 msgstr "[Genérico] Disco RAM (velocidade máxima)"
@@ -4794,8 +4791,8 @@ msgstr "Despejar…"
 msgid "Commands"
 msgstr "Comandos"
 
-msgid "Show or hide debugger commands (Ctrl+D)"
-msgstr "Mostrar ou ocultar comandos do depurador (Ctrl+D)"
+msgid "Show or hide debugger commands (%1)"
+msgstr "Mostrar ou ocultar comandos do depurador (%1)"
 
 msgid "Hex bytes"
 msgstr "Bytes hex"
@@ -4818,14 +4815,14 @@ msgstr "O que procurar: bytes hex em bruto, texto, ou um valor hex armazenado em
 msgid "Memory search"
 msgstr "Pesquisa de memória"
 
-msgid "Ctrl+F focuses this box; Enter or F3 finds the next match, Shift+F3 the previous."
-msgstr "Ctrl+F foca esta caixa; Enter ou F3 encontra a correspondência seguinte, Shift+F3 a anterior."
+msgid "%1 focuses this box; Enter or F3 finds the next match, %2 the previous."
+msgstr "%1 foca esta caixa; Enter ou F3 encontra a correspondência seguinte, %2 a anterior."
 
 msgid "Find previous"
 msgstr "Localizar anterior"
 
-msgid "Search upwards from the selection (Shift+F3)"
-msgstr "Pesquisar para cima a partir da seleção (Shift+F3)"
+msgid "Search upwards from the selection (%1)"
+msgstr "Pesquisar para cima a partir da seleção (%1)"
 
 msgid "Find next"
 msgstr "Localizar seguinte"

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-20 11:47+0000\n"
-"Last-Translator: BlueRain-debug <bluerain.debug@gmail.com>\n"
+"PO-Revision-Date: 2026-12-27 10:02+0000\n"
+"Last-Translator: Mika Zhang <3404433734@qq.com>\n"
 "Language-Team: Japanese <https://weblate.86box.net/projects/86box/86box/ja/>"
 "\n"
 "Language: ja-JP\n"
@@ -968,13 +968,13 @@ msgid "Onboard %1"
 msgstr "内蔵%1"
 
 msgid "Onboard S3 86C928 (1 MB, An/U8W)"
-msgstr "Onboard S3 86C928 (1 MB, An/U8W)"
+msgstr "内蔵 S3 86C928 (1 MB, An/U8W)"
 
 msgid "WSN-V MPEG board (MELCO MBO-D, S3 Scenic/MX2)"
-msgstr "WSN-V MPEG board (MELCO MBO-D, S3 Scenic/MX2)"
+msgstr "WSN-V MPEG ボード (MELCO MBO-D, S3 Scenic/MX2)"
 
 msgid "WSN-V FM sound board (MELCO SRO-F, YMF288)"
-msgstr "WSN-V FM sound board (MELCO SRO-F, YMF288)"
+msgstr "WSN-V FM 音源ボード (MELCO SRO-F, YMF288)"
 
 msgid "Onboard controller"
 msgstr "内蔵コントローラー"
@@ -1865,8 +1865,8 @@ msgstr "1 MB (2HD)"
 msgid "640 KB (2DD)"
 msgstr "640 KB (2DD)"
 
-msgid "Skip BIOS timer checks (CPU upgrades)"
-msgstr "BIOSのタイマーチェックをスキップ (CPUアップグレード)"
+msgid "CPU mode"
+msgstr "CPUモード"
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "NEC PC-9801-27 5インチ固定ディスクインタフェースボード"
@@ -2102,7 +2102,7 @@ msgstr[0] "%n 台のマシンがアクティブ"
 
 msgid " (+%n more)"
 msgid_plural " (+%n more)"
-msgstr[0] "(さらに +%n 台)"
+msgstr[0] " (さらに +%n 台)"
 
 msgid "%n machine(s) are currently active. Are you sure you want to exit the VM manager anyway?"
 msgid_plural "%n machines are currently active. Are you sure you want to exit the VM manager anyway?"
@@ -2408,11 +2408,11 @@ msgstr "ブロックデバイスのサイズが大きすぎるため、ハード
 msgid "Block device detected"
 msgstr "ブロックデバイスが検出されました"
 
-msgid "Detected block device: %1\nSize: %2 MB\nGeometry: %3 cylinders, %4 heads, %5 sectors"
+msgid "Detected block device: %1\nSize: %2 MB\nGeometry (CHS): %3, %4, %5"
 msgstr ""
 "検出されたブロックデバイス: %1\n"
 "サイズ: %2 MB\n"
-"構成: %3 シリンダ、%4 ヘッド、%5 セクタ"
+"構成 (CHS): %3、%4、%5"
 
 msgid "Failed to write the disk image."
 msgstr "ディスクイメージの書き込みに失敗しました。"
@@ -4773,8 +4773,8 @@ msgstr "ダンプ…"
 msgid "Commands"
 msgstr "コマンド"
 
-msgid "Show or hide debugger commands (Ctrl+D)"
-msgstr "デバッガーコマンドの表示/非表示 (Ctrl+D)"
+msgid "Show or hide debugger commands (%1)"
+msgstr "デバッガーコマンドの表示/非表示 (%1)"
 
 msgid "Hex bytes"
 msgstr "16進バイト"
@@ -4797,14 +4797,14 @@ msgstr "検索対象: 生の16進バイト、テキスト、または16進表示
 msgid "Memory search"
 msgstr "メモリ検索"
 
-msgid "Ctrl+F focuses this box; Enter or F3 finds the next match, Shift+F3 the previous."
-msgstr "Ctrl+Fでこのボックスにフォーカスします。EnterまたはF3で次の一致、Shift+F3で前の一致を検索します。"
+msgid "%1 focuses this box; Enter or F3 finds the next match, %2 the previous."
+msgstr "%1でこのボックスにフォーカスします。EnterまたはF3で次の一致、%2で前の一致を検索します。"
 
 msgid "Find previous"
 msgstr "前を検索"
 
-msgid "Search upwards from the selection (Shift+F3)"
-msgstr "選択範囲から上方向に検索 (Shift+F3)"
+msgid "Search upwards from the selection (%1)"
+msgstr "選択範囲から上方向に検索 (%1)"
 
 msgid "Find next"
 msgstr "次を検索"

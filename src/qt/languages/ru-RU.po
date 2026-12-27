@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-25 15:24+0000\n"
-"Last-Translator: lcpmd <141961472+lcpmd@users.noreply.github.com>\n"
+"PO-Revision-Date: 2026-12-27 20:31+0000\n"
+"Last-Translator: Alexander Babikov <lemondrops358@gmail.com>\n"
 "Language-Team: Russian <https://weblate.86box.net/projects/86box/86box/ru/>\n"
 "Language: ru-RU\n"
 "MIME-Version: 1.0\n"
@@ -832,16 +832,18 @@ msgid "Audio of the video input set in the display settings"
 msgstr "Звук видеовхода, выбранного в настройках дисплея"
 
 msgid "Tone frequency in Hz (1000 if empty)"
-msgstr "Частота тона в Гц (1000, если пусто)"
+msgstr "Частота тона в Гц (1000, если не указано)"
 
 msgid "Select audio file"
 msgstr "Выбрать аудиофайл"
 
 msgid "Two stations are on %1 MHz. Give each station its own frequency."
-msgstr "Две станции работают на частоте %1 МГц. Назначьте каждой станции собственную частоту."
+msgstr ""
+"Две станции работают на частоте %1 МГц. Назначьте каждой станции отдельную "
+"частоту."
 
 msgid "The station on %1 MHz has no file or stream to play."
-msgstr "У станции на %1 МГц нет файла или потока для воспроизведения."
+msgstr "У станции %1 МГц не выбран файл или поток для воспроизведения."
 
 msgid "FM radio stations:"
 msgstr "FM-радиостанции:"
@@ -850,7 +852,9 @@ msgid "FM Radio…"
 msgstr "FM-радио…"
 
 msgid "Virtual FM radio stations received by emulated FM tuners,\nsuch as the one on the 3dfx Voodoo3 3500 TV (NTSC)."
-msgstr "Виртуальные FM-радиостанции, принимаемые эмулируемыми FM-тюнерами,\nнапример, на 3dfx Voodoo3 3500 TV (NTSC)."
+msgstr ""
+"Виртуальные FM-радиостанции, принимаемые с помощью эмулируемых FM-тюнеров.\n"
+"Например, таких, как в 3dfx Voodoo3 3500 TV (NTSC)."
 
 msgid "Internal LPT ECP DMA:"
 msgstr "DMA ECP встроенного LPT:"
@@ -950,13 +954,11 @@ msgstr ""
 msgid "DSP Version"
 msgstr "Версия DSP"
 
-#, fuzzy
 msgid "&Add new…"
-msgstr "&Создать…"
+msgstr "&Добавить новый…"
 
-#, fuzzy
 msgid "Add &existing…"
-msgstr "&Выбрать…"
+msgstr "Добавить &существующий…"
 
 msgid "&Add…"
 msgstr "&Добавить…"
@@ -1010,7 +1012,9 @@ msgid "IDE Conflict"
 msgstr "Конфликт IDE"
 
 msgid "These IDE controllers need channels that another device already has, and will not work:"
-msgstr "Этим IDE-контроллерам нужны каналы, которые уже заняты другим устройством, поэтому они работать не будут:"
+msgstr ""
+"Этим IDE-контроллерам требуются каналы, которые уже заняты другим "
+"устройством, поэтому они не будут работать:"
 
 msgid "Do you want to save the configuration anyway?"
 msgstr "Вы всё равно хотите сохранить конфигурацию?"
@@ -1154,7 +1158,9 @@ msgid "Generic ISA ROM Board"
 msgstr "Стандартная плата ПЗУ ISA"
 
 msgid "No devices found. Make sure VT-d or IOMMU is enabled on your system."
-msgstr "Устройства не найдены. Убедитесь, что в вашей системе включена VT-d или IOMMU."
+msgstr ""
+"Устройства не найдены. Убедитесь, что в вашей системе включены VT-d или "
+"IOMMU."
 
 msgid "Custom ROM:"
 msgstr "Пользовательский ROM:"
@@ -1280,19 +1286,26 @@ msgid "Network"
 msgstr "Сеть"
 
 msgid "Receive IPv4 and ARP as 802.3 LLC/SNAP"
-msgstr "Принимать IPv4 и ARP как 802.3 LLC/SNAP"
+msgstr "Принимать IPv4 и ARP в формате 802.3 LLC/SNAP"
 
 msgid "Subnet:"
 msgstr "Подсеть:"
 
 msgid "Custom /24 subnet for this SLiRP adapter, only the first three octets are specified here. Leave empty for the default."
-msgstr "Пользовательская подсеть /24 для этого адаптера SLiRP; здесь указываются только первые три октета. Оставьте пустым для значения по умолчанию."
+msgstr ""
+"Пользовательская подсеть /24 для этого адаптера SLiRP; здесь указываются "
+"только первые три октета. Оставьте поле пустым, чтобы использовать значение "
+"по умолчанию."
 
 msgid "Loopback (127.0.0.0/8), class D/E (224.0.0.0/3), and this network (0.0.0.0/24) prefixes are not permitted."
-msgstr "Префиксы петли (127.0.0.0/8), классов D/E (224.0.0.0/3) и «этой сети» (0.0.0.0/24) недопустимы."
+msgstr ""
+"Использование префиксов Loopback (127.0.0.0/8), класса D/E (224.0.0.0/3), а "
+"также данной сети (0.0.0.0/24) не допускается."
 
 msgid "This prefix is outside the private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16).  Internet access may be impaired."
-msgstr "Этот префикс вне частных диапазонов (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16).  Доступ в Интернет может быть нарушен."
+msgstr ""
+"Этот префикс находится за пределами частных диапазонов (10.0.0.0/8, "
+"172.16.0.0/12, 192.168.0.0/16). Доступ к Интернету может быть нарушен."
 
 msgid "Ports (COM & LPT)"
 msgstr "Порты (COM и LPT)"
@@ -1631,7 +1644,7 @@ msgid "Internal device"
 msgstr "Встроенное устройство"
 
 msgid "Do not touch unless you know what you're doing."
-msgstr "Не трогайте, если не уверены в своих действиях."
+msgstr "Не трогайте, если не знаете, что делаете."
 
 msgid "Clear a switch to use the corresponding datasheet behavior."
 msgstr "Снимите переключатель, чтобы использовать поведение, описанное в документации."
@@ -1907,8 +1920,8 @@ msgstr "1 МБ (2HD)"
 msgid "640 KB (2DD)"
 msgstr "640 КБ (2DD)"
 
-msgid "Skip BIOS timer checks (CPU upgrades)"
-msgstr "Пропускать проверки таймера BIOS (апгрейды ЦП)"
+msgid "CPU mode"
+msgstr "Режим процессора"
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "Интерфейс NEC PC-9801-27 SASI"
@@ -2459,8 +2472,8 @@ msgstr "Блочное устройство слишком большое для
 msgid "Block device detected"
 msgstr "Обнаружено блочное устройство"
 
-msgid "Detected block device: %1\nSize: %2 MB\nGeometry: %3 cylinders, %4 heads, %5 sectors"
-msgstr "Обнаружено блочное устройство: %1\nРазмер: %2 МБ\nГеометрия: %3 цилиндра, %4 головок, %5 секторов"
+msgid "Detected block device: %1\nSize: %2 MB\nGeometry (CHS): %3, %4, %5"
+msgstr "Обнаружено блочное устройство: %1\nРазмер: %2 МБ\nГеометрия (CHS): %3, %4, %5"
 
 msgid "Failed to write the disk image."
 msgstr "Не удалось записать образ диска."
@@ -2688,13 +2701,13 @@ msgid "Joystick configuration"
 msgstr "Конфигурация джойстика"
 
 msgid "GamePad model"
-msgstr "Модель GamePad"
+msgstr "Модель геймпада"
 
 msgid "Slots 3 and 4 are chained behind slots 1 and 2. A GamePad-I cannot host a chained controller."
 msgstr "Слоты 3 и 4 подключаются каскадом за слотами 1 и 2. GamePad-I не может принимать каскадный контроллер."
 
 msgid "GamePad configuration"
-msgstr "Конфигурация GamePad"
+msgstr "Настройка геймпада"
 
 msgid "GamePad-I in slot %1 cannot host a chained controller. The controller in slot %2 will not be available."
 msgstr "GamePad-I в слоте %1 не может принимать каскадный контроллер. Контроллер в слоте %2 будет недоступен."
@@ -2730,7 +2743,7 @@ msgid "Show non-&primary monitors"
 msgstr "&Показывать неосновные мониторы"
 
 msgid "Non-primary monitors"
-msgstr "Неосновные мониторы"
+msgstr "Дополнительные мониторы"
 
 msgid "Open screenshots &folder…"
 msgstr "Открыть папку &скриншотов…"
@@ -4425,13 +4438,13 @@ msgid "System Default"
 msgstr "Системный"
 
 msgid "Resampler:"
-msgstr "Ресэмплер:"
+msgstr "Ресемплер:"
 
 msgid "fastest, lowest quality"
 msgstr "самый быстрый, низкое качество"
 
 msgid "slowest, best quality"
-msgstr "самый медленный, лучшее качество"
+msgstr "самый медленный, высокое качество"
 
 msgid "Unable to open image or folder \"%s\"."
 msgstr "Невозможно открыть образ или папку «%s»."
@@ -4831,13 +4844,13 @@ msgid "Step"
 msgstr "Шаг"
 
 msgid "Run the given number of instructions (F11)"
-msgstr "Выполнить заданное число инструкций (F11)"
+msgstr "Выполнить указанное количество инструкций (F11)"
 
 msgid "Instructions per step"
 msgstr "Инструкций за шаг"
 
 msgid "Physical"
-msgstr "Физическое"
+msgstr "Физический"
 
 msgid "Address, register or seg:off"
 msgstr "Адрес, регистр или seg:off"
@@ -4846,7 +4859,7 @@ msgid "Go"
 msgstr "Перейти"
 
 msgid "Live update"
-msgstr "Обновление в реальном времени"
+msgstr "Обновлять в реальном времени"
 
 msgid "Dump…"
 msgstr "Дамп…"
@@ -4854,8 +4867,8 @@ msgstr "Дамп…"
 msgid "Commands"
 msgstr "Команды"
 
-msgid "Show or hide debugger commands (Ctrl+D)"
-msgstr "Показать или скрыть команды отладчика (Ctrl+D)"
+msgid "Show or hide debugger commands (%1)"
+msgstr "Показать или скрыть команды отладчика (%1)"
 
 msgid "Hex bytes"
 msgstr "Hex-байты"
@@ -4878,14 +4891,14 @@ msgstr "Что искать: сырые hex-байты, текст или hex-з
 msgid "Memory search"
 msgstr "Поиск в памяти"
 
-msgid "Ctrl+F focuses this box; Enter or F3 finds the next match, Shift+F3 the previous."
-msgstr "Ctrl+F переводит фокус в это поле; Enter или F3 — следующее совпадение, Shift+F3 — предыдущее."
+msgid "%1 focuses this box; Enter or F3 finds the next match, %2 the previous."
+msgstr "%1 переводит фокус в это поле; Enter или F3 — следующее совпадение, %2 — предыдущее."
 
 msgid "Find previous"
 msgstr "Найти предыдущее"
 
-msgid "Search upwards from the selection (Shift+F3)"
-msgstr "Искать вверх от выделения (Shift+F3)"
+msgid "Search upwards from the selection (%1)"
+msgstr "Искать вверх от выделения (%1)"
 
 msgid "Find next"
 msgstr "Найти следующее"
@@ -4918,7 +4931,7 @@ msgid "to"
 msgstr "до"
 
 msgid "RAM"
-msgstr "RAM"
+msgstr "ОЗУ"
 
 msgid "Mapped, not RAM"
 msgstr "Отображено, не RAM"
@@ -4930,7 +4943,9 @@ msgid "Inaccessible"
 msgstr "Недоступно"
 
 msgid "Inaccessible: only device handlers answer there (reading would have side effects), or the linear page is not present."
-msgstr "Недоступно: там отвечают только обработчики устройств (чтение имело бы побочные эффекты), либо линейная страница отсутствует."
+msgstr ""
+"Недоступна: здесь отвечают только обработчики устройств (чтение может "
+"вызвать побочные эффекты), либо линейная страница памяти отсутствует."
 
 msgid "Linear address, register or seg:off"
 msgstr "Линейный адрес, регистр или seg:off"
@@ -4975,7 +4990,9 @@ msgid "help — commands; Up/Down — history; . — selected address"
 msgstr "help — команды; Вверх/Вниз — история; . — выбранный адрес"
 
 msgid "Commands share the memory viewer's address space and selection. Type help for commands."
-msgstr "Команды используют адресное пространство и выделение просмотра памяти. Введите help для списка команд."
+msgstr ""
+"Команды используют адресное пространство и выделение просмотра памяти. "
+"Введите help, чтобы получить список команд."
 
 msgid "Let the processor run (F5)"
 msgstr "Запустить процессор (F5)"
@@ -5479,7 +5496,9 @@ msgid "Track FPU instruction and data pointers"
 msgstr "Отслеживать указатели инструкций и данных FPU"
 
 msgid "Runs the 8088, 8086, V20 and V30 on the older 86Box cores instead of the cycle-exact XTCE ones. Faster and less accurate."
-msgstr "Запускает 8088, 8086, V20 и V30 на старых ядрах 86Box вместо потактово точных XTCE. Быстрее, но менее точно."
+msgstr ""
+"Запускает 8088, 8086, V20 и V30 на старых ядрах 86Box вместо тактово-"
+"корректных XTCE. Быстрее, но менее точно."
 
 msgid "Use the legacy 8088/8086/V20/V30 cores"
 msgstr "Использовать устаревшие ядра 8088/8086/V20/V30"
@@ -5494,13 +5513,21 @@ msgid "Runs these processors on the faster interpreter used for the 486 instead 
 msgstr "Запускает эти процессоры на более быстром интерпретаторе, используемом для 486, вместо собственного, более точного. Не действует, пока включён динамический рекомпилятор."
 
 msgid "Emulates the FPU's 80-bit arithmetic, rounding and exceptions exactly, instead of the faster but less precise 64-bit approximation."
-msgstr "Точно эмулирует 80-битную арифметику, округление и исключения FPU вместо более быстрого, но менее точного 64-битного приближения."
+msgstr ""
+"Точно эмулирует 80-битную арифметику, округление и обработку исключений FPU, "
+"в отличие от более быстрого, но менее точного 64-битного приближения."
 
 msgid "Keeps the FPU's last instruction and operand pointers, as saved by FNSTENV and FNSAVE, up to date in recompiled code. Some FPU exception handlers and diagnostics need them."
-msgstr "Поддерживает актуальными в рекомпилированном коде указатели последней инструкции и операнда FPU, сохраняемые FNSTENV и FNSAVE. Они нужны некоторым обработчикам исключений FPU и средствам диагностики."
+msgstr ""
+"Обеспечивает актуальность указателей на последнюю инструкцию и операнд FPU, "
+"сохранённых с помощью инструкций FNSTENV и FNSAVE, в рекомпилированном коде. "
+"Они необходимы некоторым обработчикам исключений FPU и средствам диагностики."
 
 msgid "Makes breakpoints set in the debug registers (DR0 to DR7) trigger on 486 and later processors. Only needed by debuggers and software that relies on them."
-msgstr "Заставляет срабатывать точки останова, заданные в регистрах отладки (DR0–DR7), на процессорах 486 и новее. Нужно только отладчикам и ПО, которое на них полагается."
+msgstr ""
+"Обеспечивает срабатывание точек останова, установленных в отладочных "
+"регистрах (DR0–DR7), на процессорах 486 и новее. Требуется только для "
+"отладчиков и программ, которые от них зависят."
 
 msgid "Invalid disk image header or unsupported sector size."
 msgstr "Недопустимый заголовок образа диска или неподдерживаемый размер сектора."
@@ -6736,7 +6763,7 @@ msgid "ECC"
 msgstr "ECC"
 
 msgid "Correctable error rate:"
-msgstr "Частота исправимых ошибок:"
+msgstr "Частота исправляемых ошибок:"
 
 msgid " per hour"
 msgstr " в час"
@@ -6766,7 +6793,7 @@ msgid "&Layout"
 msgstr "&Раскладка"
 
 msgid "&Release all held keys"
-msgstr "&Отпустить все удерживаемые клавиши"
+msgstr "&Отпустить все зажатые клавиши"
 
 msgid "PC-9801 (Classic / Katakana)"
 msgstr "PC-9801 (классическая / катакана)"

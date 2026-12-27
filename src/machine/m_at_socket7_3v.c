@@ -595,7 +595,7 @@ machine_at_atlantis_init(const machine_t *model)
 
     device_add(&i430fx_device);
     device_add(&piix_device);
-    device_add_params(&pc87306_device, (void *) PCX730X_AMI);
+    device_add_params(&pc87306_device, (void *) (PCX730X_AMI | PC87306_CS1_POWER_OFF));
     device_add(&intel_flash_bxt_ami_device);
 
     return ret;
@@ -743,7 +743,7 @@ machine_at_thor_init(const machine_t *model)
 
     device_add(&i430fx_device);
     device_add(&piix_device);
-    device_add_params(&pc87306_device, (void *) PCX730X_AMI);
+    device_add_params(&pc87306_device, (void *) (PCX730X_AMI | PC87306_CS1_POWER_OFF));
     device_add(&intel_flash_bxt_ami_device);
 
     return ret;
@@ -968,7 +968,7 @@ machine_at_monaco_init(const machine_t *model)
 
     device_add(&i430fx_device);
     device_add(&piix_device);
-    device_add_params(&pc87306_device, (void *) PCX730X_AMI);
+    device_add_params(&pc87306_device, (void *) (PCX730X_AMI | PC87306_CS1_POWER_OFF));
     device_add(&intel_flash_bxt_ami_device);
 
     return ret;

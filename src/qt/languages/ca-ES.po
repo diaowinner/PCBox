@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-17 23:03+0000\n"
+"PO-Revision-Date: 2026-12-17 23:03+0000\n" 
 "Last-Translator: OBattler <oubattler@gmail.com>\n"
 "Language-Team: Catalan <https://weblate.86box.net/projects/86box/86box/ca/>\n"
 "Language: ca-ES\n"
@@ -1911,8 +1911,8 @@ msgstr "1 MB (2HD)"
 msgid "640 KB (2DD)"
 msgstr "640 KB (2DD)"
 
-msgid "Skip BIOS timer checks (CPU upgrades)"
-msgstr "Omet les comprovacions del temporitzador de la BIOS (actualitzacions de CPU)"
+msgid "CPU mode"
+msgstr ""
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "Interfície SASI NEC PC-9801-27"
@@ -2459,11 +2459,11 @@ msgstr "El dispositiu de bloc és massa gran per utilitzar-lo com a disc dur."
 msgid "Block device detected"
 msgstr "Dispositiu de bloc detectat"
 
-msgid "Detected block device: %1\nSize: %2 MB\nGeometry: %3 cylinders, %4 heads, %5 sectors"
+msgid "Detected block device: %1\nSize: %2 MB\nGeometry (CHS): %3, %4, %5"
 msgstr ""
 "Dispositiu de bloc detectat: %1\n"
 "Mida: %2 MB\n"
-"Geometria: %3 cilindres, %4 caps, %5 sectors"
+"Geometria (CHS): %3, %4, %5"
 
 msgid "Failed to write the disk image."
 msgstr "No ha estat possible gravar la imatge del disc."
@@ -3971,9 +3971,8 @@ msgstr "E&xpulsa %1"
 msgid "&Unmute"
 msgstr "&Reactiva so"
 
-#, fuzzy
 msgid "Exact 80-bit FPU arithmetic (SoftFloat)"
-msgstr "FPU Softfloat"
+msgstr "Àlgebra exacta de 80 bits en FPU (SoftFloat)"
 
 msgid "[Generic] RAM Disk (max. speed)"
 msgstr "[Genèric] Disc RAM (velocitat màxima)"
@@ -4827,8 +4826,8 @@ msgstr "Bolca…"
 msgid "Commands"
 msgstr "Ordres"
 
-msgid "Show or hide debugger commands (Ctrl+D)"
-msgstr "Mostra o amaga les ordres del depurador (Ctrl+D)"
+msgid "Show or hide debugger commands (%1)"
+msgstr "Mostra o amaga les ordres del depurador (%1)"
 
 msgid "Hex bytes"
 msgstr "Bytes hex"
@@ -4851,14 +4850,14 @@ msgstr "Què cercar: bytes hexadecimals en brut, text, o un valor hexadecimal em
 msgid "Memory search"
 msgstr "Cerca a la memòria"
 
-msgid "Ctrl+F focuses this box; Enter or F3 finds the next match, Shift+F3 the previous."
-msgstr "Ctrl+F posa el focus en aquest quadre; Retorn o F3 cerca la coincidència següent, Shift+F3 l'anterior."
+msgid "%1 focuses this box; Enter or F3 finds the next match, %2 the previous."
+msgstr "%1 posa el focus en aquest quadre; Retorn o F3 cerca la coincidència següent, %2 l'anterior."
 
 msgid "Find previous"
 msgstr "Cerca l'anterior"
 
-msgid "Search upwards from the selection (Shift+F3)"
-msgstr "Cerca cap amunt des de la selecció (Shift+F3)"
+msgid "Search upwards from the selection (%1)"
+msgstr "Cerca cap amunt des de la selecció (%1)"
 
 msgid "Find next"
 msgstr "Cerca el següent"

@@ -146,46 +146,54 @@ ropPUSH_imm_32_8(codeblock_t *block, ir_data_t *ir, UNUSED(uint8_t opcode), UNUS
     return push_imm_common(block, ir, op_pc, 1, 1);
 }
 
+
 uint32_t
 ropPOP_W(codeblock_t *block, ir_data_t *ir, UNUSED(uint8_t opcode), uint32_t fetchdat, uint32_t op_32, uint32_t op_pc)
 {
     if (fetchdat & 0x38) /*8F /1-/7 are #UD*/
         return 0;
 
-    codegen_mark_code_present(block, cs + op_pc, 1);
-    if ((fetchdat & 0xc0) == 0xc0)
-        return ropPOP_r16(block, ir, fetchdat & 7, fetchdat, op_32, op_pc + 1);
-
     uop_MOV_IMM(ir, IREG_oldpc, cpu_state.oldpc);
-    x86seg *target_seg;
 
-    /*The interpreter pops before it fetches the displacement, whose #PF
-      leaves SP moved on: the read first, then the walk the EA's marks
-      would make, made with SP moved on for its exit. The value is kept
-      in temp1, as the EA can take temp0*/
-    if (stack32) {
-        CHECK_STACK_LIMITS(block, ir, IREG_ESP, 2, IREG_temp3);
-        uop_MEM_LOAD_REG(ir, IREG_temp1_W, IREG_SS_base, IREG_ESP);
+    codegen_mark_code_present(block, cs + op_pc, 1);
+    if ((fetchdat & 0xc0) == 0xc0) {
+        if (stack32) {
+            CHECK_STACK_LIMITS(block, ir, IREG_ESP, 2, IREG_temp3);
+            uop_MEM_LOAD_REG(ir, IREG_16(fetchdat & 7), IREG_SS_base, IREG_ESP);
+        } else {
+            uop_MOVZX(ir, IREG_eaaddr, IREG_SP);
+            CHECK_STACK_LIMITS(block, ir, IREG_eaaddr, 2, IREG_temp3);
+            uop_MEM_LOAD_REG(ir, IREG_16(fetchdat & 7), IREG_SS_base, IREG_eaaddr);
+        }
     } else {
-        uop_MOVZX(ir, IREG_temp1, IREG_SP);
-        CHECK_STACK_LIMITS(block, ir, IREG_temp1, 2, IREG_temp3);
-        uop_MEM_LOAD_REG(ir, IREG_temp1_W, IREG_SS_base, IREG_temp1);
+        x86seg *target_seg;
+
+        /*The interpreter pops before it fetches the displacement, and puts SP
+          back if that fetch faults: keep the read first, then the walk the
+          EA's marks would make, with SP unchanged if it faults. The value is
+          kept in temp1, as the EA can take temp0*/
+        if (stack32) {
+            CHECK_STACK_LIMITS(block, ir, IREG_ESP, 2, IREG_temp3);
+            uop_MEM_LOAD_REG(ir, IREG_temp1_W, IREG_SS_base, IREG_ESP);
+        } else {
+            uop_MOVZX(ir, IREG_temp1, IREG_SP);
+            CHECK_STACK_LIMITS(block, ir, IREG_temp1, 2, IREG_temp3);
+            uop_MEM_LOAD_REG(ir, IREG_temp1_W, IREG_SS_base, IREG_temp1);
+        }
+        codegen_fetch_walk_defer    = 1;
+        codegen_fetch_walk_deferred = 0;
+        target_seg                  = codegen_generate_ea(ir, op_ea_seg, fetchdat, op_ssegs, &op_pc, op_32, 2);
+        codegen_fetch_walk_defer    = 0;
+        if (codegen_fetch_walk_deferred)
+            codegen_fetch_walk(codegen_fetch_walk_deferred & ~0xfff);
+        codegen_check_seg_write(block, ir, target_seg);
+        CHECK_SEG_LIMITS(block, ir, target_seg, IREG_eaaddr, 1);
+
+        uop_MEM_STORE_REG(ir, ireg_seg_base(target_seg), IREG_eaaddr, IREG_temp1_W);
     }
-    codegen_fetch_walk_defer    = 1;
-    codegen_fetch_walk_deferred = 0;
-    target_seg                  = codegen_generate_ea(ir, op_ea_seg, fetchdat, op_ssegs, &op_pc, op_32, 2);
-    codegen_fetch_walk_defer    = 0;
-    if (codegen_fetch_walk_deferred) {
+
+    if ((fetchdat & 0xc7) != (0xc0 | REG_SP))
         ADD_SP(ir, 2);
-        codegen_fetch_walk(codegen_fetch_walk_deferred & ~0xfff);
-        SUB_SP(ir, 2);
-    }
-    codegen_check_seg_write(block, ir, target_seg);
-    CHECK_SEG_LIMITS(block, ir, target_seg, IREG_eaaddr, 1);
-
-    uop_MEM_STORE_REG(ir, ireg_seg_base(target_seg), IREG_eaaddr, IREG_temp1_W);
-
-    ADD_SP(ir, 2);
 
     return op_pc + 1;
 }
@@ -223,11 +231,8 @@ ropPOP_L(codeblock_t *block, ir_data_t *ir, UNUSED(uint8_t opcode), uint32_t fet
         codegen_fetch_walk_deferred = 0;
         target_seg                  = codegen_generate_ea(ir, op_ea_seg, fetchdat, op_ssegs, &op_pc, op_32, 4);
         codegen_fetch_walk_defer    = 0;
-        if (codegen_fetch_walk_deferred) {
-            ADD_SP(ir, 4);
+        if (codegen_fetch_walk_deferred)
             codegen_fetch_walk(codegen_fetch_walk_deferred & ~0xfff);
-            SUB_SP(ir, 4);
-        }
         codegen_check_seg_write(block, ir, target_seg);
         CHECK_SEG_LIMITS(block, ir, target_seg, IREG_eaaddr, 3);
 
@@ -481,89 +486,17 @@ ropPUSHA_32(codeblock_t *block, ir_data_t *ir, UNUSED(uint8_t opcode), UNUSED(ui
 uint32_t
 ropPOPA_16(codeblock_t *block, ir_data_t *ir, UNUSED(uint8_t opcode), UNUSED(uint32_t fetchdat), UNUSED(uint32_t op_32), uint32_t op_pc)
 {
-    int sp_reg;
-
-    /* The interpreter preflights each wrapped slot on a limited 16-bit stack. */
-    if (!stack32 && !codegen_seg_is_flat(&cpu_state.seg_ss))
-        return 0;
-
-    if (!pusha_popa_fits(13, 7)) {
-        CPU_BLOCK_END();
-        return 0;
-    }
     uop_MOV_IMM(ir, IREG_oldpc, cpu_state.oldpc);
-    if (stack32) {
-        sp_reg = LOAD_SP(ir);
-        CHECK_STACK_LIMITS(block, ir, sp_reg, 16, IREG_temp3);
-        uop_MEM_LOAD_REG(ir, IREG_DI, IREG_SS_base, sp_reg);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_SI, IREG_SS_base, sp_reg, 2);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_BP, IREG_SS_base, sp_reg, 4);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_BX, IREG_SS_base, sp_reg, 8);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_DX, IREG_SS_base, sp_reg, 10);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_CX, IREG_SS_base, sp_reg, 12);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_AX, IREG_SS_base, sp_reg, 14);
-    } else {
-        /*A 16-bit stack wraps each slot's address, not just the first*/
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 0);
-        uop_MEM_LOAD_REG(ir, IREG_DI, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 2);
-        uop_MEM_LOAD_REG(ir, IREG_SI, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 4);
-        uop_MEM_LOAD_REG(ir, IREG_BP, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 8);
-        uop_MEM_LOAD_REG(ir, IREG_BX, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 10);
-        uop_MEM_LOAD_REG(ir, IREG_DX, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 12);
-        uop_MEM_LOAD_REG(ir, IREG_CX, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 14);
-        uop_MEM_LOAD_REG(ir, IREG_AX, IREG_SS_base, sp_reg);
-    }
-    ADD_SP(ir, 16);
+    uop_CALL_FUNC_RESULT(ir, IREG_temp0, dynarec_popa_16);
+    uop_CMP_IMM_JZ(ir, IREG_temp0, 1, codegen_exit_rout);
     return op_pc;
 }
 uint32_t
 ropPOPA_32(codeblock_t *block, ir_data_t *ir, UNUSED(uint8_t opcode), UNUSED(uint32_t fetchdat), UNUSED(uint32_t op_32), uint32_t op_pc)
 {
-    int sp_reg;
-
-    /* The interpreter preflights each wrapped slot on a limited 16-bit stack. */
-    if (!stack32 && !codegen_seg_is_flat(&cpu_state.seg_ss))
-        return 0;
-
-    if (!pusha_popa_fits(13, 7)) {
-        CPU_BLOCK_END();
-        return 0;
-    }
     uop_MOV_IMM(ir, IREG_oldpc, cpu_state.oldpc);
-    if (stack32) {
-        sp_reg = LOAD_SP(ir);
-        CHECK_STACK_LIMITS(block, ir, sp_reg, 32, IREG_temp3);
-        uop_MEM_LOAD_REG(ir, IREG_EDI, IREG_SS_base, sp_reg);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_ESI, IREG_SS_base, sp_reg, 4);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_EBP, IREG_SS_base, sp_reg, 8);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_EBX, IREG_SS_base, sp_reg, 16);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_EDX, IREG_SS_base, sp_reg, 20);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_ECX, IREG_SS_base, sp_reg, 24);
-        uop_MEM_LOAD_REG_OFFSET(ir, IREG_EAX, IREG_SS_base, sp_reg, 28);
-    } else {
-        /*A 16-bit stack wraps each slot's address, not just the first*/
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 0);
-        uop_MEM_LOAD_REG(ir, IREG_EDI, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 4);
-        uop_MEM_LOAD_REG(ir, IREG_ESI, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 8);
-        uop_MEM_LOAD_REG(ir, IREG_EBP, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 16);
-        uop_MEM_LOAD_REG(ir, IREG_EBX, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 20);
-        uop_MEM_LOAD_REG(ir, IREG_EDX, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 24);
-        uop_MEM_LOAD_REG(ir, IREG_ECX, IREG_SS_base, sp_reg);
-        sp_reg = LOAD_SP_WITH_OFFSET(ir, 28);
-        uop_MEM_LOAD_REG(ir, IREG_EAX, IREG_SS_base, sp_reg);
-    }
-    ADD_SP(ir, 32);
+    uop_CALL_FUNC_RESULT(ir, IREG_temp0, dynarec_popa_32);
+    uop_CMP_IMM_JZ(ir, IREG_temp0, 1, codegen_exit_rout);
     return op_pc;
 }
 

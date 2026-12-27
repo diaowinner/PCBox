@@ -938,13 +938,11 @@ msgstr "Uklanja ograničenje brzine IDE načina prijenosa. Vremena tvrdog diska 
 msgid "DSP Version"
 msgstr "Verzija DSP-a"
 
-#, fuzzy
 msgid "&Add new…"
-msgstr "&Novi…"
+msgstr "&Dodaj novi…"
 
-#, fuzzy
 msgid "Add &existing…"
-msgstr "&Postojeći…"
+msgstr "Dodaj &postojeći…"
 
 msgid "&Add…"
 msgstr "&Dodaj…"
@@ -1870,8 +1868,8 @@ msgstr "1 MB (2HD)"
 msgid "640 KB (2DD)"
 msgstr "640 KB (2DD)"
 
-msgid "Skip BIOS timer checks (CPU upgrades)"
-msgstr "Preskoči BIOS provjere tajmera (nadogradnje CPU-a)"
+msgid "CPU mode"
+msgstr ""
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "NEC PC-9801-27 SASI sučelje"
@@ -2426,11 +2424,11 @@ msgstr "Blokovni uređaj je prevelik da bi se koristio kao tvrdi disk."
 msgid "Block device detected"
 msgstr "Detektiran blokovni uređaj"
 
-msgid "Detected block device: %1\nSize: %2 MB\nGeometry: %3 cylinders, %4 heads, %5 sectors"
+msgid "Detected block device: %1\nSize: %2 MB\nGeometry (CHS): %3, %4, %5"
 msgstr ""
 "Otkriven blokovni uređaj: %1\n"
 "Veličina: %2 MB\n"
-"Geometrija: %3 cilindara, %4 glava, %5 sektora"
+"Geometrija (CHS): %3, %4, %5"
 
 msgid "Failed to write the disk image."
 msgstr "Nije bilo moguće zapisati sliku diska."
@@ -3938,9 +3936,8 @@ msgstr "&Izbaci %1"
 msgid "&Unmute"
 msgstr "&Uključi zvuk"
 
-#, fuzzy
 msgid "Exact 80-bit FPU arithmetic (SoftFloat)"
-msgstr "Softfloat FPU"
+msgstr "Precizna 80-bitna FPU aritmetika (SoftFloat)"
 
 msgid "[Generic] RAM Disk (max. speed)"
 msgstr "[Generični] Disk RAM (najviša brzina)"
@@ -4802,8 +4799,8 @@ msgstr "Izvezi…"
 msgid "Commands"
 msgstr "Naredbe"
 
-msgid "Show or hide debugger commands (Ctrl+D)"
-msgstr "Prikaži ili sakrij naredbe debuggera (Ctrl+D)"
+msgid "Show or hide debugger commands (%1)"
+msgstr "Prikaži ili sakrij naredbe debuggera (%1)"
 
 msgid "Hex bytes"
 msgstr "Hex bajtovi"
@@ -4826,14 +4823,14 @@ msgstr "Što tražiti: sirove hex bajtove, tekst ili hex vrijednost pohranjenu u
 msgid "Memory search"
 msgstr "Pretraživanje memorije"
 
-msgid "Ctrl+F focuses this box; Enter or F3 finds the next match, Shift+F3 the previous."
-msgstr "Ctrl+F fokusira ovo polje; Enter ili F3 pronalazi sljedeće podudaranje, Shift+F3 prethodno."
+msgid "%1 focuses this box; Enter or F3 finds the next match, %2 the previous."
+msgstr "%1 fokusira ovo polje; Enter ili F3 pronalazi sljedeće podudaranje, %2 prethodno."
 
 msgid "Find previous"
 msgstr "Pronađi prethodno"
 
-msgid "Search upwards from the selection (Shift+F3)"
-msgstr "Traži prema gore od odabira (Shift+F3)"
+msgid "Search upwards from the selection (%1)"
+msgstr "Traži prema gore od odabira (%1)"
 
 msgid "Find next"
 msgstr "Pronađi sljedeće"

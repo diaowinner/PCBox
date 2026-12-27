@@ -936,13 +936,11 @@ msgstr "Supprime la limite de vitesse du mode de transfert IDE. Les temporisatio
 msgid "DSP Version"
 msgstr "Version du DSP"
 
-#, fuzzy
 msgid "&Add new…"
-msgstr "&Nouveau…"
+msgstr "&Ajouter nouveau…"
 
-#, fuzzy
 msgid "Add &existing…"
-msgstr "&Existant…"
+msgstr "Ajouter &existant…"
 
 msgid "&Add…"
 msgstr "&Ajouter…"
@@ -1566,7 +1564,7 @@ msgid "%1 MB (CHS: %2, %3, %4)"
 msgstr "%1 Mo (CTS : %2, %3, %4)"
 
 msgid " (%1 MB, CHS: %2, %3, %4)"
-msgstr " (%1 Mo, CHS : %2, %3, %4)"
+msgstr " (%1 Mo, CTS : %2, %3, %4)"
 
 msgid "Floppy %1 (%2): %3"
 msgstr "Disquette %1 (%2) : %3"
@@ -1887,8 +1885,8 @@ msgstr "1 Mo (2HD)"
 msgid "640 KB (2DD)"
 msgstr "640 Ko (2DD)"
 
-msgid "Skip BIOS timer checks (CPU upgrades)"
-msgstr "Ignorer les vérifications de minuterie du BIOS (mises à niveau CPU)"
+msgid "CPU mode"
+msgstr ""
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "Interface SASI NEC PC-9801-27"
@@ -2437,11 +2435,11 @@ msgstr ""
 msgid "Block device detected"
 msgstr "Dispositif de blocs detecté"
 
-msgid "Detected block device: %1\nSize: %2 MB\nGeometry: %3 cylinders, %4 heads, %5 sectors"
+msgid "Detected block device: %1\nSize: %2 MB\nGeometry (CHS): %3, %4, %5"
 msgstr ""
 "Dispositif de blocs detecté : %1\n"
-"Taille : %2 MB\n"
-"Géométrie : %3 cylindres, %4 têtes, %5 secteurs"
+"Taille : %2 Mo\n"
+"Géométrie (CTS) : %3, %4, %5"
 
 msgid "Failed to write the disk image."
 msgstr "Ne faut pas possible écrire l'image disque."
@@ -3949,9 +3947,8 @@ msgstr "É&jecter %1"
 msgid "&Unmute"
 msgstr "&Réactiver son"
 
-#, fuzzy
 msgid "Exact 80-bit FPU arithmetic (SoftFloat)"
-msgstr "FPU Softfloat"
+msgstr "Arithmétique FPU précise sur 80 bits (SoftFloat)"
 
 msgid "[Generic] RAM Disk (max. speed)"
 msgstr "[Générique] Disque RAM (vitesse maximale)"
@@ -4806,8 +4803,8 @@ msgstr "Vider…"
 msgid "Commands"
 msgstr "Commandes"
 
-msgid "Show or hide debugger commands (Ctrl+D)"
-msgstr "Afficher ou masquer les commandes du débogueur (Ctrl+D)"
+msgid "Show or hide debugger commands (%1)"
+msgstr "Afficher ou masquer les commandes du débogueur (%1)"
 
 msgid "Hex bytes"
 msgstr "Octets hex"
@@ -4830,14 +4827,14 @@ msgstr "Ce qu'il faut chercher : des octets hexadécimaux bruts, du texte, ou un
 msgid "Memory search"
 msgstr "Recherche en mémoire"
 
-msgid "Ctrl+F focuses this box; Enter or F3 finds the next match, Shift+F3 the previous."
-msgstr "Ctrl+F place le focus sur ce champ ; Entrée ou F3 trouve la correspondance suivante, Shift+F3 la précédente."
+msgid "%1 focuses this box; Enter or F3 finds the next match, %2 the previous."
+msgstr "%1 place le focus sur ce champ ; Entrée ou F3 trouve la correspondance suivante, %2 la précédente."
 
 msgid "Find previous"
 msgstr "Rechercher le précédent"
 
-msgid "Search upwards from the selection (Shift+F3)"
-msgstr "Rechercher vers le haut à partir de la sélection (Shift+F3)"
+msgid "Search upwards from the selection (%1)"
+msgstr "Rechercher vers le haut à partir de la sélection (%1)"
 
 msgid "Find next"
 msgstr "Rechercher le suivant"

@@ -936,13 +936,11 @@ msgstr "Odstráni obmedzenie rýchlosti prenosového režimu IDE. Časovanie pev
 msgid "DSP Version"
 msgstr "Verzia DSP-u"
 
-#, fuzzy
 msgid "&Add new…"
-msgstr "&Nový…"
+msgstr "&Pridať nový…"
 
-#, fuzzy
 msgid "Add &existing…"
-msgstr "&Existujúcý…"
+msgstr "Pridať &existujúcý…"
 
 msgid "&Add…"
 msgstr "&Pridať…"
@@ -1868,8 +1866,8 @@ msgstr "1 MB (2HD)"
 msgid "640 KB (2DD)"
 msgstr "640 KB (2DD)"
 
-msgid "Skip BIOS timer checks (CPU upgrades)"
-msgstr "Preskočiť kontroly časovača BIOSu (upgrady CPU)"
+msgid "CPU mode"
+msgstr ""
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "Rozhranie NEC PC-9801-27 SASI"
@@ -2423,11 +2421,11 @@ msgstr ""
 msgid "Block device detected"
 msgstr "Zistené blokové zariadenie"
 
-msgid "Detected block device: %1\nSize: %2 MB\nGeometry: %3 cylinders, %4 heads, %5 sectors"
+msgid "Detected block device: %1\nSize: %2 MB\nGeometry (CHS): %3, %4, %5"
 msgstr ""
 "Zistené blokové zariadenie: %1\n"
 "Veľkosť: %2 MB\n"
-"Geometria: %3 valcov, %4 hláv, %5 sektorov"
+"Geometria (CHS): %3, %4, %5"
 
 msgid "Failed to write the disk image."
 msgstr "Zlyhal zápis obrazu disku."
@@ -3935,9 +3933,8 @@ msgstr "&Vystrihnúť %1"
 msgid "&Unmute"
 msgstr "&Roztíšiť"
 
-#, fuzzy
 msgid "Exact 80-bit FPU arithmetic (SoftFloat)"
-msgstr "Softfloat FPU"
+msgstr "Presná 80-bitová aritmetika FPU (SoftFloat)"
 
 msgid "[Generic] RAM Disk (max. speed)"
 msgstr "[Všeobecný] Disk RAM (max. rýchlosť)"
@@ -4792,8 +4789,8 @@ msgstr "Výpis…"
 msgid "Commands"
 msgstr "Príkazy"
 
-msgid "Show or hide debugger commands (Ctrl+D)"
-msgstr "Zobraziť alebo skryť príkazy debuggera (Ctrl+D)"
+msgid "Show or hide debugger commands (%1)"
+msgstr "Zobraziť alebo skryť príkazy debuggera (%1)"
 
 msgid "Hex bytes"
 msgstr "Hex bajty"
@@ -4816,14 +4813,14 @@ msgstr "Čo hľadať: surové hex bajty, text alebo hex hodnotu uloženú v litt
 msgid "Memory search"
 msgstr "Vyhľadávanie v pamäti"
 
-msgid "Ctrl+F focuses this box; Enter or F3 finds the next match, Shift+F3 the previous."
-msgstr "Ctrl+F presunie fokus na toto pole; Enter alebo F3 nájde ďalšiu zhodu, Shift+F3 predchádzajúcu."
+msgid "%1 focuses this box; Enter or F3 finds the next match, %2 the previous."
+msgstr "%1 presunie fokus na toto pole; Enter alebo F3 nájde ďalšiu zhodu, %2 predchádzajúcu."
 
 msgid "Find previous"
 msgstr "Nájsť predchádzajúce"
 
-msgid "Search upwards from the selection (Shift+F3)"
-msgstr "Hľadať smerom nahor od výberu (Shift+F3)"
+msgid "Search upwards from the selection (%1)"
+msgstr "Hľadať smerom nahor od výberu (%1)"
 
 msgid "Find next"
 msgstr "Nájsť ďalšie"
