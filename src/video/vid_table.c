@@ -281,9 +281,7 @@ video_cards[] = {
     { .device = &nv11_geforce2_mx_agp_device,                   .flags = VIDEO_FLAG_TYPE_NONE      },
     { .device = &nv15_geforce2_gts_agp_device,                  .flags = VIDEO_FLAG_TYPE_NONE      },
     { .device = &nv15_geforce2_pro_agp_device,                  .flags = VIDEO_FLAG_TYPE_NONE      },
-#ifdef USE_G100
     { .device = &productiva_g100_device,                        .flags = VIDEO_FLAG_TYPE_SEC       },
-#endif /*USE_G100 */
     { .device = &s3_savage4_agp_device,                         .flags = VIDEO_FLAG_TYPE_NONE      },
     { .device = &s3_trio3d2x_agp_device,                        .flags = VIDEO_FLAG_TYPE_NONE      },
     { .device = &s3_virge_gx2_agp_device,                       .flags = VIDEO_FLAG_TYPE_NONE      },

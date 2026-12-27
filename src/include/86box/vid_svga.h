@@ -131,6 +131,7 @@ typedef struct svga_t {
     int pan;
     int vidclock;
     int dots_per_clock;
+    int clocks_per_dot; /* dots_per_clock is divided by this: 3 where a pixel takes three byte clocks */
     int hwcursor_on;
     int dac_hwcursor_on;
     int overlay_on;
@@ -307,6 +308,7 @@ typedef struct svga_t {
     uint16_t ksc5601_english_font_type;
 
     int vertical_linedbl;
+    int hdisp_doubled;    /* a 320 or 400 pixel mode is drawn twice as wide: the pointers are widened too */
     int doubling_swapped; /* a lowres renderer was replaced by its highres counterpart */
     int doubling_disabled; /* disable_doubling as last applied by recalctimings */
 
