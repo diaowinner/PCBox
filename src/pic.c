@@ -262,7 +262,8 @@ pic_slave_on(pic_t *dev, int channel)
 {
     pic_log("pic_slave_on(%i): %i, %02X, %02X\n", channel, pic_cascade_mode(dev), dev->icw4 & 0x0c, dev->icw3 & (1 << channel));
 
-    return pic_cascade_mode(dev) && (dev->is_master || ((dev->icw4 & 0x0c) == 0x0c)) && (dev->icw3 & (1 << channel));
+    return (channel >= 0) && (channel < 8) && (dev->slaves[channel] != NULL) &&
+           pic_cascade_mode(dev) && (dev->is_master || ((dev->icw4 & 0x0c) == 0x0c)) && (dev->icw3 & (1 << channel));
 }
 
 static __inline int
@@ -1268,18 +1269,29 @@ picint_lines(uint16_t num, int level, int set, uint8_t *irq_state, int to_ioapic
         slaves = 1;
 
     /* The line counts and the I/O APIC's inputs follow the wires, which a
-       board with a slave has for IRQ 8-15 whatever the master's ICW3 says;
-       only what reaches the 8259s' IRRs waits on the cascade. A level
-       release while ICW3 is rewritten used to leave the slave's count up
-       for good. IRQ2 is IRQ9 on an AT by its wiring, so that too holds
-       while ICW3 is being written. */
-    const int wired16 = (pic.slaves[2] != NULL);
+       board with a slave (behind IRQ2 on an AT, IRQ7 on PC-98) or two
+       independent controllers has for IRQ 8-15 whatever ICW3 says; only
+       what reaches the 8259s' IRRs waits on the cascade. A level release
+       while ICW3 is rewritten used to leave the slave's count up for good.
+       IRQ2 is IRQ9 on an AT by its wiring, so that too holds while ICW3 is
+       being written. Without a slave, slot pin B4 (IRQ9 on an AT) is the
+       single controller's IRQ2. */
+    const int at_slave = (pic.slaves[2] != NULL);
+    const int wired16  = !cascade || ((pic2.master_irq < 8) && (pic.slaves[pic2.master_irq] == &pic2));
 
-    if (pic.at && wired16 && (num & 0x0004))
+    if (pic.at && at_slave && (num & 0x0004))
         num = (num & ~0x0004) | 0x0200;
 
-    if (!wired16)
+    if (!wired16) {
         max = 8;
+
+        /* With one controller, slot pin B4 - IRQ 9 on an AT - is IRQ 2. */
+        if (num & (1 << 9)) {
+            num = (num & ~(1 << 9)) | (1 << 2);
+            if (!level)
+                lines = num;
+        }
+    }
 
     if (!num) {
         pic_log("Attempting to %s null IRQ\n", set ? "raise" : "lower");

@@ -29,6 +29,7 @@
 #include <86box/device.h>
 #include <86box/timer.h>
 #include <86box/machine.h>
+#include <86box/mem.h>
 #include "cpu.h"
 #include "x86.h"
 #include <86box/m_amstrad.h>
@@ -537,6 +538,7 @@ inb(uint16_t port)
     io_t   *p;
 #endif
 
+    vga_window_drop();
     io_port = port;
     io_cycle = 1;
     io_cycle_smi = 0;
@@ -574,6 +576,7 @@ outb(uint16_t port, uint8_t val)
     uint8_t qfound = 0;
 #endif
 
+    vga_window_drop();
     cpu_pc98_io_wait(port, 1);
     io_port = port;
     io_cycle = 1;
@@ -641,6 +644,7 @@ inw(uint16_t port)
 #endif
     uint8_t  ret8[2];
 
+    vga_window_drop();
     cpu_pc98_io_wait(port, 2);
     io_port = port;
     io_cycle = 1;
@@ -739,6 +743,7 @@ outw(uint16_t port, uint16_t val)
     uint8_t qfound = 0;
 #endif
 
+    vga_window_drop();
     cpu_pc98_io_wait(port, 2);
     io_port = port;
     io_cycle = 1;
@@ -824,6 +829,7 @@ inl(uint16_t port)
     uint8_t  qfound = 0;
 #endif
 
+    vga_window_drop();
     cpu_pc98_io_wait(port, 4);
     io_port = port;
     io_cycle = 1;
@@ -948,6 +954,7 @@ outl(uint16_t port, uint32_t val)
     uint8_t qfound = 0;
 #endif
 
+    vga_window_drop();
     cpu_pc98_io_wait(port, 4);
     io_port = port;
     io_cycle = 1;

@@ -185,6 +185,21 @@
 
 #define CPU_BLOCK_NONE           0
 
+/* The only CPUs a board takes: family, rated speed and multiplier. */
+#define CPU_FITS(...)             \
+    (const machine_cpu_fit_t[])   \
+    {                             \
+        __VA_ARGS__, { NULL }     \
+    }
+
+/* CPU families a board doesn't take, where CPU_BLOCK would block others of
+   the same type. */
+#define CPU_BLOCK_FAMILY(...) \
+    (const char *const[])     \
+    {                         \
+        __VA_ARGS__, NULL     \
+    }
+
 /* Make sure it's always an invalid value to avoid misdetections. */
 #define MACHINE_AVAILABLE 0xffffffffffffffffULL
 
@@ -343,6 +358,19 @@ typedef struct _machine_filter_ {
     const char  id;
 } machine_filter_t;
 
+typedef struct _machine_cpu_fit_ {
+    const char *family;
+    uint32_t    rspeed;
+    double      multi;
+} machine_cpu_fit_t;
+
+/* What a board does to its CPU, whatever the CPU is rated for. */
+typedef struct _machine_cpu_board_ {
+    uint32_t bus;      /* bus clock in Hz, 0 for the CPU's own */
+    uint8_t  no_cache; /* the board keeps the caches off */
+    uint8_t  any_cpu;  /* any CPU that fits the socket runs at the bus clock */
+} machine_cpu_board_t;
+
 typedef struct _machine_cpu_ {
     uint64_t       package;
     const uint8_t *block;
@@ -352,6 +380,11 @@ typedef struct _machine_cpu_ {
     uint16_t       max_voltage;
     float          min_multi;
     float          max_multi;
+    /* All optional. fits replaces the limits above and block_family. board may
+       read the machine's settings, and is also called for machines not running. */
+    const machine_cpu_fit_t *fits;
+    const char *const       *block_family;
+    void                   (*board)(int m, machine_cpu_board_t *board);
 } machine_cpu_t;
 
 typedef struct _machine_memory_ {
@@ -455,8 +488,8 @@ typedef struct _machine_ {
     const device_t        *tablet_device;
     const device_t        *snd_device;
     const device_t        *net_device;
-    const device_t        *ide_device;  /* on-board IDE chip, not the chipset's */
-    const device_t        *scsi_device; /* on-board SCSI chip */
+    const device_t        *hdc_device;  /* on-board hard disk controller, not the chipset's */
+    const device_t        *scsi_device; /* on-board SCSI chip, independent with IDE */
     const device_t        *pcmcia_device; /* on-board PC Card controller */
 #else
     void                  *device;
@@ -467,7 +500,7 @@ typedef struct _machine_ {
     void                  *tablet_device;
     void                  *snd_device;
     void                  *net_device;
-    void                  *ide_device;
+    void                  *hdc_device;
     void                  *scsi_device;
     void                  *pcmcia_device;
 #endif
@@ -524,9 +557,9 @@ extern const device_t *machine_get_mouse_device(int m);
 extern const device_t *machine_get_tablet_device(int m);
 extern const device_t *machine_get_snd_device(int m);
 extern const device_t *machine_get_net_device(int m);
-extern const device_t *machine_get_pcmcia_device(int m);
-extern const device_t *machine_get_ide_device(int m);
+extern const device_t *machine_get_hdc_device(int m);
 extern const device_t *machine_get_scsi_device(int m);
+extern const device_t *machine_get_pcmcia_device(int m);
 #endif
 extern void            machine_pci_init(void);
 extern void            machine_pci_register_slots(void);
@@ -585,10 +618,11 @@ extern uint32_t        machine_handle_gpio_acpi(uint8_t write, uint32_t val);
 
 /* Initialization functions for boards and systems. */
 
-/* machine_common_init_ex() and machine_at_common_init_ex() flags: the ways a board isn't a standard PC or AT, whose parts it sets up itself. */
+/* machine_common_init_ex() and machine_at_common_init_ex() flags: the ways a board isn't a standard PC or AT. The MACHINE_NONSTANDARD_* parts it sets up itself. */
 enum {
     MACHINE_NONSTANDARD_DMA = 0x01, /* no 8237A DMA controllers or page registers, only the DMA core: its DMA unit registers itself with dma_set_controller() */
-    MACHINE_NONSTANDARD_PIT = 0x02  /* no standard 8253/8254 PIT: the board sets its timer up, refresh included */
+    MACHINE_NONSTANDARD_PIT = 0x02, /* no standard 8253/8254 PIT: the board sets its timer up, refresh included */
+    MACHINE_COMPAQ_386      = 0x04  /* AT only: port 61h with the fail-safe timer of Compaq's 386 boards */
 };
 
 extern void            machine_common_init(const machine_t *);
@@ -597,7 +631,8 @@ extern int             machine_pc9801bx4_init(const machine_t *);
 extern int             machine_pc9821xe10_init(const machine_t *);
 extern int             machine_pc98_has_kbd_leds(int m);
 extern int             machine_pc98_has_setup_menu(int m);
-extern uint32_t        machine_pc98_cpu_board_speed(int m, const char *family, uint32_t rspeed, double multi);
+extern void            machine_pc9801da_cpu_board(int m, machine_cpu_board_t *board);
+extern void            machine_pc9821an_cpu_board(int m, machine_cpu_board_t *board);
 extern void            machine_pc98_hard_reset_setup(void);
 extern int             machine_pc9821ap2_init(const machine_t *);
 extern int             machine_pc9821an_init(const machine_t *);
@@ -1996,6 +2031,7 @@ extern const device_t  mindset_sound_device;
 extern const device_t  keyboard_mindset_device;
 #endif
 extern int             machine_mindset_init(const machine_t *);
+extern int             machine_is_mindset(int m);
 
 /* m_tandy2k.c */
 #ifdef EMU_DEVICE_H

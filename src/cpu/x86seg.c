@@ -388,7 +388,7 @@ seg_load_fields(x86seg *s, uint16_t word0, uint16_t word1, uint16_t word2, uint1
     if (word3 & 0x0080)
         s->limit = (s->limit << 12) | 0xfff;
     s->base = word1 | ((word2 & 0x00ff) << 16);
-    s->base |= ((word3 >> 8) << 24);
+    s->base |= ((uint32_t) (word3 >> 8) << 24);
     s->access   = word2 >> 8;
     s->ar_high  = word3 & 0xff;
     s->checked  = 0;
@@ -1017,7 +1017,7 @@ loadcsjmp(uint16_t seg, uint32_t old_pc)
             type  = segdat[2] & 0x0f00;
             newpc = segdat[0];
             if (type & 0x0800)
-                newpc |= (segdat[3] << 16);
+                newpc |= ((uint32_t) segdat[3] << 16);
             switch (type) {
                 case 0x0400: /* Call gate */
                 case 0x0c00:
@@ -1224,7 +1224,7 @@ POPL(void)
 
     if (cpu_16bitbus) {
         templ = POPW();
-        templ |= (POPW() << 16);
+        templ |= ((uint32_t) POPW() << 16);
     } else {
         if (stack32) {
             templ = readmeml(ss, ESP);
@@ -1354,7 +1354,7 @@ loadcscall(uint16_t seg, uint32_t old_pc, int is32)
         type  = segdat[2] & 0x0f00;
         newpc = segdat[0];
         if (type & 0x0800)
-            newpc |= segdat[3] << 16;
+            newpc |= (uint32_t) segdat[3] << 16;
 
         x86seg_log("Code seg call - %04X - %04X %04X %04X\n", seg, segdat[0], segdat[1], segdat[2]);
         if (segdat[2] & 0x1000) {
@@ -1496,7 +1496,7 @@ loadcscall(uint16_t seg, uint32_t old_pc, int is32)
                                     newss = readmemw(0, addr + 4);
                                     if (cpu_16bitbus) {
                                         newsp = readmemw(0, addr);
-                                        newsp |= (readmemw(0, addr + 2) << 16);
+                                        newsp |= ((uint32_t) readmemw(0, addr + 2) << 16);
                                     } else
                                         newsp = readmeml(0, addr);
                                 } else {
@@ -2741,7 +2741,7 @@ pmodeint(int num, int soft)
                 flushmmucache_ring3();
             oldcpl = CPL;
             if (type > 0x0800)
-                cpu_state.pc = segdat[0] | (segdat[3] << 16);
+                cpu_state.pc = segdat[0] | ((uint32_t) segdat[3] << 16);
             else
                 cpu_state.pc = segdat[0];
             set_use32(segdat2[3] & 0x40);
@@ -2855,7 +2855,7 @@ pmodeiret(int is32)
         cpu_state.seg_cs.ar_high = 0x10;
         cpu_state.seg_cs.checked = 1;
         CS                       = seg;
-        cpu_state.flags          = (cpu_state.flags & 0x3000) | (tempflags & 0xcfd5) | 2;
+        cpu_state.flags          = (cpu_state.flags & 0x3000) | (tempflags & 0x4fd5) | 2;
         /* IRETD in V86 mode loads all but VM, IOPL, VIP and VIF */
         if (is32)
             cpu_state.eflags = (cpu_state.eflags & (VM_FLAG | VIF_FLAG | VIP_FLAG)) |
@@ -2963,7 +2963,7 @@ pmodeiret(int is32)
             cpu_update_64k_status();
             use32 = 0;
             cpu_cur_status &= ~CPU_STATUS_USE32;
-            cpu_state.flags = (tempflags & 0xffd5) | 2;
+            cpu_state.flags = (tempflags & 0x7fd5) | 2;
             cycles -= timing_iret_v86;
             return;
         }
@@ -3150,7 +3150,7 @@ pmodeiret(int is32)
         cycles -= timing_iret_pm_outer;
     }
     cpu_state.pc    = newpc;
-    cpu_state.flags = (cpu_state.flags & ~flagmask) | (tempflags & flagmask & 0xffd5) | 2;
+    cpu_state.flags = (cpu_state.flags & ~flagmask) | (tempflags & flagmask & 0x7fd5) | 2;
     if (is32)
         cpu_state.eflags = (cpu_state.eflags & (uint16_t) ~eflagmask) |
                            ((tempflags >> 16) & eflagmask);
@@ -3276,7 +3276,7 @@ task_load_ldt(const uint16_t *sd)
         ldt.limit |= (sd[3] & 0x000f) << 16;
         if (sd[3] & 0x0080)
             ldt.limit = (ldt.limit << 12) | 0xfff;
-        ldt.base |= (sd[3] >> 8) << 24;
+        ldt.base |= (uint32_t) (sd[3] >> 8) << 24;
     }
 }
 
@@ -3602,7 +3602,7 @@ taskswitch286(uint16_t seg, uint16_t *segdat, int is32)
     base  = segdat[1] | ((segdat[2] & 0x00ff) << 16);
     limit = segdat[0];
     if (is386) {
-        base |= (segdat[3] >> 8) << 24;
+        base |= (uint32_t) (segdat[3] >> 8) << 24;
         limit |= (segdat[3] & 0x000f) << 16;
         if (segdat[3] & 0x0080)
             limit = (limit << 12) | 0xfff;

@@ -977,7 +977,7 @@ machine_at_ncselp90_init(const machine_t *model)
     device_add(&opti822_device);
     device_add(&sst_flash_29ee010_device);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
     device_add_params(&fdc37c6xx_device, (void *) (FDC37C665 | FDC37C6XX_IDE_SEC));
     device_add(&ide_vlb_2ch_device);
 
@@ -1082,7 +1082,7 @@ machine_at_acerm1_init(const machine_t *model)
     device_add(&opti55x_noide_device);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&fdc37c6xx_device, (void *) FDC37C665);
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
     device_add(&intel_flash_bxt_device);
 
     return ret;
@@ -1107,7 +1107,7 @@ machine_at_bristol_init(const machine_t *model)
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&fdc37c6xx_device, (void *) FDC37C665);
     device_add(&intel_flash_bxt_ami_device);
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
 
     return ret;
 }
@@ -1128,7 +1128,7 @@ machine_at_g586opa_init(const machine_t *model)
     machine_pci_init();
     machine_pci_register_slots();
     device_add(&opti55x_noide_device);
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&pc873xx_device, (void *) (PC87332 | PCX730X_398));
     device_add(&winbond_flash_w29c010_device);
@@ -1170,7 +1170,7 @@ machine_at_sq588_init(const machine_t *model)
     machine_pci_register_slots();
 
     device_add(&sis_85c50x_device);
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&fdc37c6xx_device, (void *) (FDC37C665 | FDC37C6XX_IDE_SEC));
     device_add(&sst_flash_29ee010_device);
@@ -1220,7 +1220,7 @@ machine_at_ms5109_init(const machine_t *model)
     machine_pci_register_slots();
 
     device_add(&sis_85c50x_device);
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&w837x7_device, (void *) (W83787F | W837X7_KEY_89));
     device_add(&sst_flash_29ee010_device);
@@ -1249,7 +1249,7 @@ machine_at_torino_init(const machine_t *model)
         device_add(machine_get_vid_device(machine));
 
     device_add(&sis_550x_85c503_device);
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&fdc37c6xx_device, (void *) FDC37C665);
     device_add(&intel_flash_bxt_ami_device);
@@ -1390,7 +1390,7 @@ machine_at_bravoms586_init(const machine_t *model)
     device_add(&intel_flash_bxt_device);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&fdc37c6xx_device, (void *) (FDC37C665 | FDC37C6XX_IDE_SEC));
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
 
     if (gfxcard[0] == VID_INTERNAL)
         device_add(machine_get_vid_device(machine));
@@ -1477,7 +1477,7 @@ machine_at_m54si_init(const machine_t *model)
     device_add(&intel_flash_bxt_device);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&fdc37c6xx_device, (void *) (FDC37C665 | FDC37C6XX_IDE_SEC));
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
 
     return ret;
 }
@@ -1503,7 +1503,7 @@ machine_at_pb600_init(const machine_t *model)
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&fdc37c6xx_device, (void *) FDC37C665);
     device_add(&phoenix_486_jumper_pci_pb600_device);
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
 
     if (gfxcard[0] == VID_INTERNAL)
         device_add(machine_get_vid_device(machine));
@@ -1531,7 +1531,7 @@ machine_at_globalyst620_init(const machine_t *model)
     device_add(&vl82c59x_wildcat_device);
     device_add(&intel_flash_bxt_device);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
     device_add_params(&fdc37c6xx_device, (void *) (FDC37C665 | FDC37C6XX_IDE_SEC));
 
     if (gfxcard[0] == VID_INTERNAL)
@@ -1560,6 +1560,6 @@ machine_at_g586vpmc_init(const machine_t *model)
     device_add(&sst_flash_29ee010_device);
     device_add_params(machine_get_kbc_device(machine), (void *) model->kbc_params);
     device_add_params(&pc873xx_device, (void *) (PC87332 | PCX730X_398));
-    device_add(machine_get_ide_device(machine));
+    device_add_inst(machine_get_hdc_device(machine), 1);
     return ret;
 }

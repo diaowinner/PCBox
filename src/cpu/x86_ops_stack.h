@@ -148,6 +148,8 @@ opPOPA_w(UNUSED(uint32_t fetchdat))
         return 1;
     uint16_t di, si, bp, bx, dx, cx, ax;
 
+    if (stack_frame_fault(stack32 ? ESP : SP, 2))
+        return 1;
     if (stack32) {
         di = readmemw(ss, ESP);
         if (cpu_state.abrt)
@@ -213,6 +215,8 @@ opPOPA_l(UNUSED(uint32_t fetchdat))
         return 1;
     uint32_t edi, esi, ebp, ebx, edx, ecx, eax;
 
+    if (stack_frame_fault(stack32 ? ESP : SP, 4))
+        return 1;
     if (stack32) {
         edi = readmeml(ss, ESP);
         if (cpu_state.abrt)
@@ -258,6 +262,14 @@ opPOPA_l(UNUSED(uint32_t fetchdat))
         eax = readmeml(ss, ((SP + 28) & 0xFFFF));
         if (cpu_state.abrt)
             return 1;
+        /* The 386 takes the upper half of ESP from the image it skips, as
+           recorded on an 80386EX (SingleStepTests/80386, 66 61) */
+        if ((cpu_s->cpu_type == CPU_386SX) || (cpu_s->cpu_type == CPU_386DX)) {
+            uint16_t esp_high = readmemw(ss, ((SP + 14) & 0xFFFF));
+            if (cpu_state.abrt)
+                return 1;
+            ESP = ((uint32_t) esp_high << 16) | SP;
+        }
         SP += 32;
     }
     EDI = edi;
