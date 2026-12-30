@@ -2806,6 +2806,8 @@ codegen_backend_init(void)
     block->head_mem_block = codegen_allocator_allocate(NULL, block_current);
     block->data           = codeblock_allocator_get_ptr(block->head_mem_block);
     block_write_data      = block->data;
+    cpu_state.lookup2_r   = readlookup2;
+    cpu_state.lookup2_w   = writelookup2;
     build_loadstore_routines(block);
 
     codegen_fp_round = &block_write_data[block_pos];
@@ -2824,11 +2826,7 @@ codegen_backend_init(void)
     host_arm64_MOVZ_IMM(block, REG_W0, 0);
     codegen_link_miss_rout = &block_write_data[block_pos];
 #    endif
-    host_arm64_LDP_POSTIDX_X(block, REG_X19, REG_X20, REG_XSP, 64);
-    host_arm64_LDP_POSTIDX_D(block, REG_V8, REG_V9, REG_XSP, 16);
-    host_arm64_LDP_POSTIDX_D(block, REG_V10, REG_V11, REG_XSP, 16);
-    host_arm64_LDP_POSTIDX_D(block, REG_V12, REG_V13, REG_XSP, 16);
-    host_arm64_LDP_POSTIDX_D(block, REG_V14, REG_V15, REG_XSP, 16);
+    host_arm64_LDP_POSTIDX_X(block, REG_X19, REG_X20, REG_XSP, 80);
     host_arm64_LDP_POSTIDX_X(block, REG_X21, REG_X22, REG_XSP, 16);
     host_arm64_LDP_POSTIDX_X(block, REG_X23, REG_X24, REG_XSP, 16);
     host_arm64_LDP_POSTIDX_X(block, REG_X25, REG_X26, REG_XSP, 16);
@@ -2989,10 +2987,7 @@ codegen_backend_prologue(codeblock_t *block)
     block_pos = BLOCK_START;
     codegen_mem_cold_reset();
 
-    /*Entry code. Saves the callee-saved registers the block may use: X19-X30
-      and, as the FP registers are allocated from V8-V15, D8-D15 (AAPCS64
-      leaves their upper halves to the caller). The 64 bytes below X19/X20
-      hold the IREG temporaries and the TOP difference.*/
+    /*Entry code*/
 
     /*The caller's V8-V15: AAPCS64 and Windows ARM64 both make their low 64
       bits the callee's, and V8-V15 are the host x87 registers. Save them
@@ -3007,11 +3002,9 @@ codegen_backend_prologue(codeblock_t *block)
     host_arm64_STP_PREIDX_X(block, REG_X25, REG_X26, REG_XSP, -16);
     host_arm64_STP_PREIDX_X(block, REG_X23, REG_X24, REG_XSP, -16);
     host_arm64_STP_PREIDX_X(block, REG_X21, REG_X22, REG_XSP, -16);
-    host_arm64_STP_PREIDX_D(block, REG_V14, REG_V15, REG_XSP, -16);
-    host_arm64_STP_PREIDX_D(block, REG_V12, REG_V13, REG_XSP, -16);
-    host_arm64_STP_PREIDX_D(block, REG_V10, REG_V11, REG_XSP, -16);
-    host_arm64_STP_PREIDX_D(block, REG_V8, REG_V9, REG_XSP, -16);
-    host_arm64_STP_PREIDX_X(block, REG_X19, REG_X20, REG_XSP, -64);
+    /*Stack offsets 16-31 = integer temps, 32 = FPU TOP diff,
+      40-63 = FP temps, 64-79 = 128-bit temp*/
+    host_arm64_STP_PREIDX_X(block, REG_X19, REG_X20, REG_XSP, -80);
 
 #    ifdef CODEGEN_BACKEND_HAS_BLOCK_LINK
     if (block_pos != BLOCK_START + CODEGEN_LINK_ENTRY_OFFSET)
@@ -3446,11 +3439,7 @@ codegen_backend_epilogue(codeblock_t *block)
         return;
     }
 #    endif
-    host_arm64_LDP_POSTIDX_X(block, REG_X19, REG_X20, REG_XSP, 64);
-    host_arm64_LDP_POSTIDX_D(block, REG_V8, REG_V9, REG_XSP, 16);
-    host_arm64_LDP_POSTIDX_D(block, REG_V10, REG_V11, REG_XSP, 16);
-    host_arm64_LDP_POSTIDX_D(block, REG_V12, REG_V13, REG_XSP, 16);
-    host_arm64_LDP_POSTIDX_D(block, REG_V14, REG_V15, REG_XSP, 16);
+    host_arm64_LDP_POSTIDX_X(block, REG_X19, REG_X20, REG_XSP, 80);
     host_arm64_LDP_POSTIDX_X(block, REG_X21, REG_X22, REG_XSP, 16);
     host_arm64_LDP_POSTIDX_X(block, REG_X23, REG_X24, REG_XSP, 16);
     host_arm64_LDP_POSTIDX_X(block, REG_X25, REG_X26, REG_XSP, 16);

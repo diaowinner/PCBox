@@ -444,9 +444,9 @@ mem_tlb_empty(void)
     mem_get_phys_forget();
     for (uint16_t c = 0; c < 512; c++) {
         if (readlookup[c] != (int) 0xffffffff) {
-            readlookup2[readlookup[c]] = LOOKUP_INV;
-            readlookup2[readlookup[c] | 1048576] = LOOKUP_INV;
-            readlookup[c]              = 0xffffffff;
+            readlookup2_clear((uint32_t) readlookup[c]);
+            readlookup2_clear((uint32_t) readlookup[c] | 1048576);
+            readlookup[c] = 0xffffffff;
         }
     }
 }

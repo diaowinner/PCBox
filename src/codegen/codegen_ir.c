@@ -1318,19 +1318,6 @@ codegen_ir_compile(ir_data_t *ir, codeblock_t *block)
         if (at_join)
             codegen_patch_jumps(ir, block, uop->jump_list_next);
 
-#ifdef CODEGEN_BACKEND_HAS_COLD_REGION
-        if ((uop->type & UOP_TYPE_JUMP_DEST)) {
-#else
-        if (uop->type & UOP_TYPE_JUMP_DEST) {
-#endif
-            uop_t *uop_dest = uop;
-
-            while (uop_dest->jump_list_next != -1) {
-                uop_dest = &ir->uops[uop_dest->jump_list_next];
-                codegen_set_jump_dest(block, uop_dest->p);
-            }
-        }
-
 #ifdef CODEGEN_BACKEND_HAS_BLOCK_LINK
         if (uop->type & UOP_TYPE_JUMP_DEST)
             codegen_link_pc_known = 0;
